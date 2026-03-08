@@ -61,7 +61,7 @@ This is the most operationally risky module in Unit 1. The following setup requi
 | Create AWS IAM user with programmatic access | ❌ No | Without an IAM user with the right permissions, `terraform apply` will fail with `AccessDenied` |
 | Install Git (for starter files) | ❌ No | Listed as a required tool but no install reference |
 
-The course Technical Requirements document lists Terraform and Git as Day 1 tools but provides no course-level setup guide for them. Althoug, the lab README does provide the required instructions, the students are not expected to look at the lab before the lesson. Hence, I strongly recommend somehow taking care of the setup instruction in the lesson README as well.
+The course Technical Requirements document lists Terraform and Git as Day 1 tools but provides no course-level setup guide for them. Although, the lab README does provide the required instructions, the students are not expected to look at the lab before the lesson. Hence, I strongly recommend somehow taking care of the setup instruction in the lesson README as well.
 
 ---
 
