@@ -16,8 +16,8 @@ By the end of this session, students will be able to:
 | **10 min** | **Introduction & Module Overview** | Define the shift from local Jupyter notebooks to cloud environments. Briefly outline the session goals. |
 | **25 min** | **The Role of Cloud Infrastructure in AI** | Discuss compute requirements for different phases of the ML workflow (e.g., Model Selection & Training vs. Deployment & Monitoring). |
 | **30 min** | **Configuring Resources with IaC** | Live demo of Terraform. Show how a `.tf` file translates to AWS resources. Emphasize reproducibility and version control. |
-| **20 min** | **Evaluating Deployment Environments** | Compare Serverless, Containers, and Dedicated Instances. Map these to specific business constraints. |
-| **30 min** | **Lab: Build Your First IaC Template** | Facilitate the lab. Circulate to help students authenticate with AWS and run `terraform apply`. |
+| **15 min** | **Evaluating Deployment Environments** | Compare Serverless, Containers, and Dedicated Instances. Map these to specific business constraints. |
+| **60 min** | **Lab: Build Your First IaC Template** | Facilitate the lab. Circulate to help students authenticate with AWS and run `terraform apply`. |
 | **5 min** | **Wrap-Up & Reflection** | Debrief the lab and ensure students run `terraform destroy` to avoid unexpected cloud costs. |
 
 ---
@@ -38,11 +38,14 @@ By the end of this session, students will be able to:
 * **Concept Check:** Evaluating business problems to correctly classify them and choose the appropriate modern solution is critical here. Beginners often think everything needs a dedicated GPU. 
 * **Decision Matrix:** Draw this decision tree on the board:
 
+
+
 ```mermaid
 graph TD;
-    A[What is the traffic pattern?] -->|Bursty / Infrequent| B[Serverless Lambda];
-    A -->|Consistent / High Volume| C[Container EKS / ECS];
-    A -->|Heavy GPU Training| D[Dedicated EC2 / SageMaker];
+    A[Is inference continuous or sporadic?] -->|Sporadic / Event-Driven| B[Serverless Functions AWS Lambda];
+    A -->|Continuous / High Traffic| C[Does it require custom GPU hardware?];
+    C -->|Yes| D[Dedicated Compute AWS EC2 / SageMaker];
+    C -->|No| E[Container Orchestration AWS EKS / ECS];
 
 ```
 
@@ -60,16 +63,11 @@ graph TD;
 
 ### Common Student Issues & Solutions
 
-* **Issue:** `AccessDenied` errors when running `terraform apply`.
-* *Solution:* Students likely haven't configured their AWS CLI credentials correctly. Have them run `aws configure` and input their Access Key and Secret Key.
-
-
-* **Issue:** The Terraform state file gets locked or out of sync.
-* *Solution:* Explain the concept of `terraform.tfstate`. If they manually deleted the EC2 instance in the AWS console instead of using Terraform, show them how Terraform handles drift during the next `apply`.
-
-
-* **Issue:** AI Hallucinations for Terraform syntax.
-* *Solution:* Terraform updates its AWS provider frequently. If the AI gives a complex or weird answer for a configuration block, teach students to cross-reference. "Ask the AI: *'Are you sure? Can you verify that against the latest HashiCorp AWS provider documentation?'*"
+| *Issue* |*Solution* |
+|---|---|
+|`AccessDenied` errors when running `terraform apply`.|Students likely haven't configured their AWS CLI credentials correctly. <br/><br/>Have them run `aws configure` and input their Access Key and Secret Key.|
+|The Terraform state file gets locked or out of sync.|Explain the concept of `terraform.tfstate`. <br/><br/>If they manually deleted the EC2 instance in the AWS console instead of using Terraform, show them how Terraform handles drift during the next `apply`.|
+|AI Hallucinations for Terraform syntax.|Terraform updates its AWS provider frequently. <br/><br/>If the AI gives a complex or weird answer for a configuration block, teach students to cross-reference. <br/><br/>"Ask the AI: *'Are you sure? Can you verify that against the latest HashiCorp AWS provider documentation?'*"|
 
 
 
