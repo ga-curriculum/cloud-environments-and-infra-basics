@@ -22,14 +22,14 @@ Explore how cloud platforms support scalable AI applications and distributed wor
 
 ## Session Breakdown
 
-| Segment | Topic | Duration (minutes) |
-|---|---|---|
-| 1 | Introduction & Module Overview | 10 |
-| 2 | The Role of Cloud Infrastructure in AI | 15 |
-| 3 | Configuring Resources with IaC | 20 |
-| 4 | Evaluating Deployment Environments | 15 |
-| 5 | Lab: Build Your First IaC Template | 60 |
-| 6 | Wrap-Up and Reflection | 5 |
+| Segment | Topic                                  | Duration (minutes) |
+|---------|----------------------------------------|--------------------|
+| 1       | Introduction & Module Overview         | 10                 |
+| 2       | The Role of Cloud Infrastructure in AI | 15                 |
+| 3       | Configuring Resources with IaC         | 20                 |
+| 4       | Evaluating Deployment Environments     | 15                 |
+| 5       | Lab: Build Your First IaC Template     | 60                 |
+| 6       | Wrap-Up and Reflection                 | 5                  |
 
 ---
 
@@ -256,7 +256,12 @@ A fraud detection model that must process 5,000 credit card transactions per sec
 
 **Lab Objective:** Build Your First IaC Template – Create and apply a Terraform file to launch a small virtual environment on AWS. Learners practise automating infrastructure setup to ensure consistency and reproducibility.
 
-*Note: Please refer to the dedicated Lab Guide repository for the complete instructions, Terraform starter files, and AWS IAM role configurations.*
+> [!NOTE]
+>
+> [Lab: Build Your First IaC Template](https://git.generalassemb.ly/ai-systems-engineering-reliability/lab-2-build-your-first-iac-template)
+> 
+> **Note**: Please refer to the dedicated [Lab Guide](https://git.generalassemb.ly/ai-systems-engineering-reliability/lab-2-build-your-first-iac-template)
+ for full instructions, architectural constraints, and deliverables.
 
 **Tools Required:**
 
